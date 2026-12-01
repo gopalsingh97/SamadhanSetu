@@ -19,7 +19,10 @@ const allowedOrigins = [
 
 app.use(cors({
   origin: function (origin, callback) {
-    if (!origin || allowedOrigins.includes(origin)) {
+    const isVercelPreview =
+      /^https:\/\/samadhan-setu-[a-z0-9-]+\.vercel\.app$/.test(origin || '');
+
+    if (!origin || allowedOrigins.includes(origin) || isVercelPreview) {
       return callback(null, true);
     }
 
