@@ -1,7 +1,28 @@
-import { Link, Outlet } from 'react-router-dom'
-import { getSessionUser } from '../utils/api'
+
+import { useState, useEffect } from 'react';
+import { Link, Outlet } from 'react-router-dom';
+import { getSessionUser } from '../utils/api';
 
 function PublicLayout() {
+  const [user, setUser] = useState(getSessionUser);
+
+  useEffect(() => {
+    function updateAuth() {
+      setUser(getSessionUser());
+    }
+
+    // Listen for login and logout events
+    window.addEventListener('auth-changed', updateAuth);
+
+    // Listen for changes made in another browser tab
+    window.addEventListener('storage', updateAuth);
+
+    return () => {
+      window.removeEventListener('auth-changed', updateAuth);
+      window.removeEventListener('storage', updateAuth);
+    };
+  }, []);
+
   return (
     <div className="home">
       <header className="navbar">
@@ -15,7 +36,21 @@ function PublicLayout() {
           <Link to="/about">About</Link>
           <Link to="/contact">Contact</Link>
         </nav>
-        <div className="nav-links">{getSessionUser() ? <Link to="/citizen-dashboard">Dashboard</Link> : <><Link to="/login">Login</Link><Link to="/signup" className="btn btn-primary">Sign Up</Link></>}</div>
+
+        <div className="nav-links">
+          {user ? (
+            <Link to="/citizen-dashboard">
+              Dashboard
+            </Link>
+          ) : (
+            <>
+              <Link to="/login">Login</Link>
+              <Link to="/signup" className="btn btn-primary">
+                Sign Up
+              </Link>
+            </>
+          )}
+        </div>
       </header>
 
       <main>
@@ -57,7 +92,7 @@ function PublicLayout() {
         </div>
       </footer>
     </div>
-  )
+  );
 }
 
-export default PublicLayout
+export default PublicLayout;
