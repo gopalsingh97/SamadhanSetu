@@ -1,10 +1,14 @@
 
-const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000';
+const API_URL = (
+  import.meta.env.VITE_API_URL || 'http://localhost:5000'
+).replace(/\/+$/, '');
 
 export async function apiRequest(path, options = {}) {
   const token = localStorage.getItem('samadhanSetuToken');
 
-  const response = await fetch(`${API_URL}${path}`, {
+  const cleanPath = `/${path.replace(/^\/+/, '')}`;
+
+  const response = await fetch(`${API_URL}${cleanPath}`, {
     ...options,
     headers: {
       'Content-Type': 'application/json',
@@ -25,16 +29,12 @@ export async function apiRequest(path, options = {}) {
 export function saveSession(data) {
   localStorage.setItem('samadhanSetuToken', data.token);
   localStorage.setItem('samadhanSetuUser', JSON.stringify(data.user));
-
-  // Notify React components that login has occurred
   window.dispatchEvent(new Event('auth-changed'));
 }
 
 export function clearSession() {
   localStorage.removeItem('samadhanSetuToken');
   localStorage.removeItem('samadhanSetuUser');
-
-  // Notify React components that logout has occurred
   window.dispatchEvent(new Event('auth-changed'));
 }
 
