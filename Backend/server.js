@@ -11,22 +11,25 @@ const requireAuth = require('./middleware/auth');
 const app = express();
 const PORT = process.env.PORT || 5000;
 
+
 const allowedOrigins = [
   'http://localhost:5173',
-  'https://samadhan-setu-e1hy6m53j-ja-22.vercel.app'
+  'https://samadhan-setu-e1hy6m53j-ja-22.vercel.app',
+  'https://samadhansetuu.vercel.app'
 ];
 
 app.use(cors({
   origin: function (origin, callback) {
     if (!origin || allowedOrigins.includes(origin)) {
-      callback(null, true);
-    } else {
-      callback(new Error('Not allowed by CORS'));
+      return callback(null, true);
     }
+    console.log('Blocked CORS Origin:', origin);
+    return callback(null, false);
   },
   methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
   allowedHeaders: ['Content-Type', 'Authorization']
 }));
+
 
 
 app.use(express.json({ limit: '1mb' }));
