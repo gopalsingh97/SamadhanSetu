@@ -1,8 +1,17 @@
+<<<<<<< HEAD
 
+=======
+>>>>>>> 6804e5d2d18b5ba2367414115b12257e6a281530
 node_modules/
 .env
 .env.*
 !.env.example
 dist/
 build/
+<<<<<<< HEAD
 *.log
+=======
+coverage/
+*.log
+.DS_Store
+>>>>>>> 6804e5d2d18b5ba2367414115b12257e6a281530
