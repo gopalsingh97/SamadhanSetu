@@ -10,8 +10,6 @@ const Report = require('./models/Report');
 const requireAuth = require('./middleware/auth');
 const app = express();
 const PORT = process.env.PORT || 5000;
-
-
 const allowedOrigins = [
   'http://localhost:5173',
   'https://samadhan-setu-virid.vercel.app'
